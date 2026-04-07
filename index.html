@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>طبيعة بلادي — استكشف التنوع البيولوجي في شمال أفريقيا</title>
+<meta name="description" content="استكشف الأنواع الحية في الجزائر والمغرب وتونس — بيانات حقيقية من مراقبين ميدانيين">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700;800&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#f6f5f0;--surface:#fff;--border:#e2dfd6;--text:#1c1917;--text2:#57534e;--text3:#a8a29e;
+  --green:#15803d;--green-bg:#f0fdf4;--green-border:#bbf7d0;
+  --amber:#b45309;--amber-bg:#fffbeb;
+  --blue:#1d4ed8;--blue-bg:#eff6ff;
+  --rose:#be123c;--rose-bg:#fff1f2;
+  --violet:#7c3aed;--violet-bg:#f5f3ff;
+  --teal:#0f766e;--teal-bg:#f0fdfa;
+  --radius:10px
+}
+body{font-family:'IBM Plex Sans Arabic',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+
+/* HEADER */
+header{background:var(--surface);border-bottom:1px solid var(--border);padding:16px 24px;position:sticky;top:0;z-index:100}
+.header-inner{max-width:940px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+h1{font-size:20px;font-weight:800;color:var(--green)}
+.header-sub{font-size:12px;color:var(--text3)}
+.stats-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.stat-chip{font-size:11px;color:var(--text3);background:var(--bg);padding:3px 10px;border-radius:8px}
+
+/* CONTROLS */
+.controls{max-width:940px;margin:0 auto;padding:12px 24px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.control-group{display:flex;gap:4px;flex-wrap:wrap}
+.control-label{font-size:11px;color:var(--text3);padding:8px 4px;white-space:nowrap}
+.btn{border:1px solid var(--border);background:var(--surface);padding:7px 14px;border-radius:8px;font-family:inherit;font-size:12px;cursor:pointer;color:var(--text2);transition:all .15s;white-space:nowrap}
+.btn:hover{border-color:#bbb;background:#fafafa}
+.btn.active{background:var(--green);color:#fff;border-color:var(--green)}
+.btn-taxa.active{background:var(--text);color:#fff;border-color:var(--text)}
+
+/* GRID */
+.grid-wrap{max-width:940px;margin:0 auto;padding:8px 24px 40px}
+.summary{font-size:13px;color:var(--text2);margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+
+/* CARD */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:border-color .15s,transform .15s;animation:fadeIn .4s ease}
+.card:hover{border-color:#ccc;transform:translateY(-2px)}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.card-img{width:100%;height:160px;object-fit:cover;background:var(--bg);display:block}
+.card-img.placeholder{display:flex;align-items:center;justify-content:center;color:var(--text3);font-size:28px}
+.card-body{padding:10px 12px}
+.card-name{font-size:13px;font-weight:600;line-height:1.6;margin-bottom:2px}
+.card-name a{color:var(--text);text-decoration:none}
+.card-name a:hover{color:var(--green);text-decoration:underline}
+.card-sci{font-size:11px;color:var(--text3);font-style:italic;margin-bottom:6px;direction:ltr;text-align:right}
+.card-meta{display:flex;justify-content:space-between;align-items:center;gap:4px}
+.card-count{font-size:11px;color:var(--text2);background:var(--green-bg);padding:2px 8px;border-radius:4px}
+.card-taxa{font-size:10px;font-weight:500;padding:2px 7px;border-radius:4px}
+.taxa-Aves{background:var(--blue-bg);color:var(--blue)}
+.taxa-Plantae{background:var(--green-bg);color:var(--green)}
+.taxa-Mammalia{background:var(--amber-bg);color:var(--amber)}
+.taxa-Reptilia{background:var(--teal-bg);color:var(--teal)}
+.taxa-Insecta{background:var(--violet-bg);color:var(--violet)}
+.taxa-Fungi{background:var(--rose-bg);color:var(--rose)}
+.taxa-Amphibia{background:#fef9c3;color:#854d0e}
+.taxa-Arachnida{background:#fce7f3;color:#9d174d}
+.taxa-Actinopterygii{background:#e0f2fe;color:#0369a1}
+.taxa-Mollusca{background:#fae8ff;color:#86198f}
+
+/* RARE SECTION */
+.rare-section{max-width:940px;margin:0 auto;padding:0 24px 40px}
+.rare-title{font-size:15px;font-weight:700;margin-bottom:10px;color:var(--amber);display:flex;align-items:center;gap:8px}
+.rare-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+
+/* LOADING / EMPTY */
+.loading{text-align:center;padding:60px 20px;color:var(--text3)}
+.spinner{width:28px;height:28px;border:3px solid var(--border);border-top-color:var(--green);border-radius:50%;animation:spin .7s linear infinite;margin:0 auto 12px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.empty{text-align:center;padding:60px 20px;color:var(--text3);font-size:14px}
+.error{text-align:center;padding:40px 20px;color:var(--rose);font-size:13px}
+
+/* FOOTER */
+footer{text-align:center;padding:24px;font-size:12px;color:var(--text3);border-top:1px solid var(--border);background:var(--surface);margin-top:20px}
+footer a{color:var(--text2);text-decoration:none}
+footer a:hover{text-decoration:underline}
+.source-note{font-size:11px;color:var(--text3);max-width:940px;margin:0 auto;padding:4px 24px;text-align:center}
+.source-note a{color:var(--text3);text-decoration:underline}
+
+@media(max-width:600px){
+  .controls,.grid-wrap,.rare-section,.source-note{padding-left:12px;padding-right:12px}
+  .grid,.rare-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+  .card-img{height:120px}
+  .header-sub{display:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <h1>طبيعة بلادي</h1>
+      <div class="header-sub">استكشف التنوع البيولوجي في شمال أفريقيا — بيانات حقيقية من مراقبين ميدانيين</div>
+    </div>
+    <div class="stats-row">
+      <span class="stat-chip" id="totalSpecies">—</span>
+      <span class="stat-chip" id="totalObs">—</span>
+    </div>
+  </div>
+</header>
+
+<div class="controls">
+  <span class="control-label">البلد:</span>
+  <div class="control-group" id="countryBtns"></div>
+  <span class="control-label" style="margin-right:8px">التصنيف:</span>
+  <div class="control-group" id="taxaBtns"></div>
+</div>
+
+<div class="grid-wrap">
+  <div class="summary" id="summary"></div>
+  <div class="grid" id="grid">
+    <div class="loading"><div class="spinner"></div>جاري تحميل الأنواع...</div>
+  </div>
+</div>
+
+<div class="rare-section" id="rareSection" style="display:none">
+  <div class="rare-title">الأنواع النادرة — أقل رصدا</div>
+  <div class="rare-grid" id="rareGrid"></div>
+</div>
+
+<div class="source-note">
+  البيانات من <a href="https://www.inaturalist.org" target="_blank" rel="noopener">iNaturalist</a> — علم المواطن، أرصاد ميدانية حقيقية بالصور
+</div>
+
+<footer>
+  صُنع بواسطة <a href="https://youdo.blog" target="_blank" rel="noopener">يونس بن عمارة</a>
+  بمساعدة <a href="https://mulerun.com/invitation/C5UASC63TF59" target="_blank" rel="noopener">Mulerun.com</a>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
